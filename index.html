@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishi × Devisri | Our Little World ❤️</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<!-- NAVIGATION (Hidden until Passcode & Love Meter are completed) -->
+<nav class="navbar hidden" id="mainNavbar">
+    <div class="brand" onclick="showPage('welcome')">R ❤️ D</div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="nav-links" id="navLinks">
+        <button onclick="showPage('welcome')">Home</button>
+        <button onclick="showPage('story')">Our Story</button>
+        <button onclick="showPage('gallery')">Gallery</button>
+        <button onclick="showPage('lovableMoments')">Moments 🎬</button>
+        <button onclick="showPage('loveCorner')">Love Corner</button>
+        <button onclick="showPage('promises')">Promises 🤞🏻</button>
+        <button onclick="showPage('letter')">My Letter 💌</button>
+    </div>
+</nav>
+
+<!-- STEP 1: SECRET PASSCODE LOCK (1221) -->
+<section class="page" id="lockPage">
+    <div class="main-card gate-card">
+        <div class="lock-layout">
+            <!-- Left Side: Heart Photo Frames -->
+            <div class="lock-photos">
+                <div class="heart-frame-wrap">
+                    <svg viewBox="0 0 120 110" class="heart-photo-svg">
+                        <defs>
+                            <clipPath id="heartClipLeft">
+                                <path d="M60 100 C60 100 10 68 10 34 C10 17 24 6 39 6 C49 6 57 12 60 20 C63 12 71 6 81 6 C96 6 110 17 110 34 C110 68 60 100 60 100 Z"/>
+                            </clipPath>
+                        </defs>
+                        <rect width="120" height="110" fill="#ffe3ef" clip-path="url(#heartClipLeft)"/>
+                        <text x="60" y="60" text-anchor="middle" font-size="30" clip-path="url(#heartClipLeft)">👧🏻</text>
+                        <image href="images/our1.jpeg" width="120" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClipLeft)" onerror="this.style.display='none'"/>
+                        <path d="M60 100 C60 100 10 68 10 34 C10 17 24 6 39 6 C49 6 57 12 60 20 C63 12 71 6 81 6 C96 6 110 17 110 34 C110 68 60 100 60 100 Z" fill="none" stroke="#f47bab" stroke-width="4" stroke-dasharray="5 3"/>
+                    </svg>
+                </div>
+
+                <div class="heart-frame-wrap heart-frame-right">
+                    <svg viewBox="0 0 120 110" class="heart-photo-svg">
+                        <defs>
+                            <clipPath id="heartClipRight">
+                                <path d="M60 100 C60 100 10 68 10 34 C10 17 24 6 39 6 C49 6 57 12 60 20 C63 12 71 6 81 6 C96 6 110 17 110 34 C110 68 60 100 60 100 Z"/>
+                            </clipPath>
+                        </defs>
+                        <rect width="120" height="110" fill="#ffe3ef" clip-path="url(#heartClipRight)"/>
+                        <text x="60" y="60" text-anchor="middle" font-size="30" clip-path="url(#heartClipRight)">👦🏻</text>
+                        <image href="images/our2.jpeg" width="120" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClipRight)" onerror="this.style.display='none'"/>
+                        <path d="M60 100 C60 100 10 68 10 34 C10 17 24 6 39 6 C49 6 57 12 60 20 C63 12 71 6 81 6 C96 6 110 17 110 34 C110 68 60 100 60 100 Z" fill="none" stroke="#f47bab" stroke-width="4" stroke-dasharray="5 3"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Side: Passcode Keypad -->
+            <div class="lock-pad-side">
+                <h2 class="lock-heading">Enter our secret code <span>💗</span></h2>
+                <p class="small-heading lock-hint">HINT: OUR TWO BIRTHDAYS (12 : 21)</p>
+
+                <div class="pin-hearts" id="pinHearts">
+                    <span class="pin-heart">♡</span>
+                    <span class="pin-heart">♡</span>
+                    <span class="pin-heart">♡</span>
+                    <span class="pin-heart">♡</span>
+                </div>
+
+                <p class="lock-status" id="lockStatus">&nbsp;</p>
+
+                <div class="keypad-grid">
+                    <button type="button" class="key-btn" onclick="pressPin('1')">1</button>
+                    <button type="button" class="key-btn" onclick="pressPin('2')">2</button>
+                    <button type="button" class="key-btn" onclick="pressPin('3')">3</button>
+                    <button type="button" class="key-btn" onclick="pressPin('4')">4</button>
+                    <button type="button" class="key-btn" onclick="pressPin('5')">5</button>
+                    <button type="button" class="key-btn" onclick="pressPin('6')">6</button>
+                    <button type="button" class="key-btn" onclick="pressPin('7')">7</button>
+                    <button type="button" class="key-btn" onclick="pressPin('8')">8</button>
+                    <button type="button" class="key-btn" onclick="pressPin('9')">9</button>
+                    <button type="button" class="key-btn key-action" onclick="deletePin()" aria-label="Delete">⌫</button>
+                    <button type="button" class="key-btn" onclick="pressPin('0')">0</button>
+                    <button type="button" class="key-btn key-submit" id="pinSubmitBtn" onclick="checkPin()" aria-label="Unlock">♥</button>
+                </div>
+
+                <button type="button" class="primary-btn gate-next-btn hidden" id="lockNextBtn" onclick="goToLoveMeter()">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STEP 2: INTERACTIVE LOVE METER TEST -->
+<section class="page hidden" id="loveMeterPage">
+    <div class="main-card gate-card">
+        <!-- Animated Cute Cat Character -->
+        <div class="cat-stage" id="catStage" data-mood="neutral">
+            <div class="cat-sparkles" id="catSparkles">
+                <span>💗</span><span>✨</span><span>💕</span><span>💗</span>
+            </div>
+            <svg viewBox="0 0 160 135" class="cute-cat-svg" aria-label="Cute cat reaction">
+                <!-- Ears -->
+                <path d="M42 52 L34 18 L64 38 Z" fill="#ffffff" stroke="#5a3b49" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M45 46 L40 26 L57 38 Z" fill="#ffb8d4"/>
+                <path d="M118 52 L126 18 L96 38 Z" fill="#ffffff" stroke="#5a3b49" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M115 46 L120 26 L103 38 Z" fill="#ffb8d4"/>
+
+                <!-- Chubby Body/Head -->
+                <path d="M35 88 C30 52 52 34 80 34 C108 34 130 52 125 88 C128 108 112 120 80 120 C48 120 32 108 35 88 Z" fill="#ffffff" stroke="#5a3b49" stroke-width="3.5"/>
+
+                <!-- Blush Cheeks -->
+                <ellipse cx="52" cy="76" rx="8" ry="5" fill="#ff9ec6" opacity="0.75"/>
+                <ellipse cx="108" cy="76" rx="8" ry="5" fill="#ff9ec6" opacity="0.75"/>
+
+                <!-- Eyes: Neutral / Skeptical (Default) -->
+                <g class="cat-eyes-normal">
+                    <circle cx="60" cy="64" r="4.5" fill="#5a3b49"/>
+                    <circle cx="61.5" cy="62.5" r="1.5" fill="#ffffff"/>
+                    <circle cx="100" cy="64" r="4.5" fill="#5a3b49"/>
+                    <circle cx="101.5" cy="62.5" r="1.5" fill="#ffffff"/>
+                </g>
+
+                <!-- Eyes: Crying Waterfall (Low %) -->
+                <g class="cat-eyes-cry">
+                    <path d="M51 64 Q60 58 69 64" fill="none" stroke="#5a3b49" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M91 64 Q100 58 109 64" fill="none" stroke="#5a3b49" stroke-width="3.5" stroke-linecap="round"/>
+                    <rect class="tear-stream" x="54" y="66" width="11" height="44" rx="5" fill="#9be2ff" opacity="0.85"/>
+                    <rect class="tear-stream" x="95" y="66" width="11" height="44" rx="5" fill="#9be2ff" opacity="0.85"/>
+                </g>
+
+                <!-- Eyes: Grumpy / Sad (30-54%) -->
+                <g class="cat-eyes-sad">
+                    <line x1="52" y1="57" x2="67" y2="62" stroke="#5a3b49" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="108" y1="57" x2="93" y2="62" stroke="#5a3b49" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="60" cy="66" r="4" fill="#5a3b49"/>
+                    <circle cx="100" cy="66" r="4" fill="#5a3b49"/>
+                </g>
+
+                <!-- Eyes: Happy Arcs (80%+) -->
+                <g class="cat-eyes-happy">
+                    <path d="M52 66 Q60 55 68 66" fill="none" stroke="#5a3b49" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M92 66 Q100 55 108 66" fill="none" stroke="#5a3b49" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Nose & Mouth -->
+                <ellipse cx="80" cy="71" rx="3.5" ry="2.5" fill="#ff85b3"/>
+                <path class="cat-mouth-neutral" d="M73 76 Q76.5 80 80 76 Q83.5 80 87 76" fill="none" stroke="#5a3b49" stroke-width="3" stroke-linecap="round"/>
+                <path class="cat-mouth-sad" d="M72 82 Q80 73 88 82" fill="none" stroke="#5a3b49" stroke-width="3" stroke-linecap="round"/>
+                <path class="cat-mouth-happy" d="M71 75 Q75.5 81 80 75 Q84.5 81 89 75 Q85 88 80 88 Q75 88 71 75 Z" fill="#ff85b3" stroke="#5a3b49" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Whiskers -->
+                <line x1="24" y1="68" x2="38" y2="70" stroke="#5a3b49" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="24" y1="77" x2="38" y2="76" stroke="#5a3b49" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="136" y1="68" x2="122" y2="70" stroke="#5a3b49" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="136" y1="77" x2="122" y2="76" stroke="#5a3b49" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Little Paws -->
+                <ellipse class="cat-paw-left" cx="55" cy="108" rx="11" ry="8" fill="#ffffff" stroke="#5a3b49" stroke-width="3"/>
+                <ellipse class="cat-paw-right" cx="105" cy="108" rx="11" ry="8" fill="#ffffff" stroke="#5a3b49" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <h2 class="meter-question" id="meterMessage">How much do you love me?</h2>
+        <div class="meter-percent" id="meterPercent">0%</div>
+
+        <button type="button" class="primary-btn gate-next-btn hidden" id="meterNextBtn" onclick="unlockFullSite()">
+            Next →
+        </button>
+
+        <!-- Semi-Circle Love Gauge -->
+        <div class="gauge-wrapper">
+            <svg viewBox="0 0 320 185" class="love-gauge-svg">
+                <!-- 5 Gradient Pink Segments -->
+                <path d="M 30 160 A 130 130 0 0 1 54.8 83.6 L 95.3 113.0 A 80 80 0 0 0 80 160 Z" fill="#ffd9e6" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M 54.8 83.6 A 130 130 0 0 1 119.8 36.4 L 135.3 83.9 A 80 80 0 0 0 95.3 113.0 Z" fill="#ffb6d0" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M 119.8 36.4 A 130 130 0 0 1 200.2 36.4 L 184.7 83.9 A 80 80 0 0 0 135.3 83.9 Z" fill="#ff8eb8" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M 200.2 36.4 A 130 130 0 0 1 265.2 83.6 L 224.7 113.0 A 80 80 0 0 0 184.7 83.9 Z" fill="#f7639c" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M 265.2 83.6 A 130 130 0 0 1 290 160 L 240 160 A 80 80 0 0 0 224.7 113.0 Z" fill="#e63e80" stroke="#ffffff" stroke-width="2.5"/>
+
+                <!-- Heart inside Rightmost Segment -->
+                <text x="261" y="135" font-size="18" text-anchor="middle" fill="#ffffff">♥</text>
+
+                <!-- Center Script "love" -->
+                <text x="160" y="128" text-anchor="middle" class="gauge-love-label">love</text>
+
+                <!-- Rotating Needle -->
+                <g id="gaugeNeedle" transform="rotate(-90 160 160)">
+                    <line x1="160" y1="160" x2="160" y2="48" stroke="#8b4f69" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="160" cy="160" r="10" fill="#ffffff" stroke="#8b4f69" stroke-width="4"/>
+                </g>
+            </svg>
+
+            <!-- Interactive Slider -->
+            <input type="range" id="loveSlider" class="love-slider" min="0" max="115" value="0" oninput="updateLoveMeter(this.value)" aria-label="Love percentage slider">
+        </div>
+    </div>
+</section>
+
+<!-- WELCOME -->
+<section class="page hidden" id="welcome">
+    <div class="main-card">
+        <div class="teddy">🧸</div>
+        <p class="hello-text">Heyyyy My</p>
+        <h1>MAMAAAA! 💗</h1>
+
+        <h2>Welcome to our little world,</h2>
+        <h2 class="pink-text">my chella kutty!</h2>
+
+        <div class="decoration">♡ ─── 💗 ─── ♡</div>
+
+        <p class="description">
+            I made this tiny little universe just for you...
+            filled with our memories, silly moments,
+            endless love and all the little things
+            that make us US. 🥹
+        </p>
+
+        <p class="forever">
+            You are my favourite hello<br>
+            and my forever person. ♡
+        </p>
+
+        <div class="love-message">
+            I LOVE YOU DAAAA MAMAAAA! 😘❤️
+        </div>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            OPEN MY HEART 💌
+        </button>
+
+        <p class="signature">
+            MADE WITH ALL MY LOVE<br>
+            YOUR KUTTACHI, KUTTACHI 🎀
+        </p>
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="page hidden" id="story">
+    <div class="content-card">
+        <div class="decoration">🎀 💗 🎀</div>
+        <p class="hello-text">A little story about</p>
+        <h1>US ❤️</h1>
+
+        <p class="description">
+            Every love story is special...
+            But my favourite story is OURS.
+        </p>
+
+        <!-- LIVE LOVE COUNTER FROM 30 OCT 2024 9:02 AM -->
+        <div class="live-counter-box">
+            <p class="small-heading">SINCE OUR FIRST "HII NGA" · 30 OCT 2024 · 9:02 AM</p>
+            <h2>How Long We've Been Together 💗</h2>
+            <div class="counter-grid">
+                <div class="counter-unit">
+                    <span id="counterDays">0</span>
+                    <small>DAYS</small>
+                </div>
+                <div class="counter-unit">
+                    <span id="counterHours">00</span>
+                    <small>HOURS</small>
+                </div>
+                <div class="counter-unit">
+                    <span id="counterMinutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+                <div class="counter-unit">
+                    <span id="counterSeconds">00</span>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="big-emoji">🌷</div>
+            <h2>It all started with one little look...</h2>
+            <p>
+                A canteen, a few random glances,
+                an Instagram search and one little
+                "Hii nga!" that changed everything.
+            </p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>💌 FIRST MESSAGE</span>
+                <h2>30 · 10 · 2024 · 9:02 AM</h2>
+                <p>"Hii nga!" – the beginning of something beautiful.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>🌸 FRIENDSHIP BEGAN</span>
+                <h2>31 · 10 · 2024</h2>
+                <p>One follow, one friendship, countless memories.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>❤️ OUR FOREVER BEGAN</span>
+                <h2>26 · 08 · 2025</h2>
+                <p>The day we finally said what was in our hearts.</p>
+            </div>
+        </div>
+
+        <div class="secret-code">
+            <p>OUR SECRET LOVE CODE</p>
+            <h1>12 : 21</h1>
+            <p>Two birthdays, one special love. 💗</p>
+        </div>
+
+        <div class="story-box">
+            <h2>My favourite names for you</h2>
+            <p>MAMA · THANGOOO · CHELLA KUTTYYY 🧸</p>
+            <div class="decoration">♡</div>
+            <h2>Your names for me</h2>
+            <p>KUTTACHI · ENNODA THANGOO · CHELLO KUTTY · MAHH 💕</p>
+        </div>
+
+        <button class="primary-btn" onclick="showPage('firstMessage')">
+            OUR FIRST MESSAGE 💌
+        </button>
+        <button class="primary-btn" onclick="showPage('eyes')">
+            HIS BEAUTIFUL EYES 👀
+        </button>
+        <button class="primary-btn" onclick="showPage('gallery')">
+            OUR GALLERY 📸
+        </button>
+        <button class="primary-btn" onclick="showPage('lovableMoments')">
+            OUR LOVABLE MOMENTS 🎬
+        </button>
+        <button class="primary-btn" onclick="showPage('loveCorner')">
+            ENTER LOVE CORNER 🎮
+        </button>
+        <button class="primary-btn" onclick="showPage('promises')">
+            PROMISES FROM ME 🤞🏻
+        </button>
+    </div>
+</section>
+
+<!-- FIRST MESSAGE -->
+<section class="page hidden" id="firstMessage">
+    <div class="content-card">
+        <div class="decoration">💌 🌷 💗</div>
+        <p class="small-heading">OUR MOST PRECIOUS BEGINNING</p>
+        <h1>The First "Hii nga"</h1>
+
+        <p class="description">
+            Just one little message...
+            but a memory I'll keep forever.
+        </p>
+
+        <div class="timeline-item">
+            <span>THE DAY YOU TEXTED ME</span>
+            <h2>30 · 10 · 2024 · 9:02 AM</h2>
+        </div>
+
+        <div class="photo-frame">
+            <p>♡ OUR FIRST CHAT ♡</p>
+            <img src="images/first_message.jpeg"
+                 alt="Our first Instagram message">
+            <p>A LITTLE MEMORY, A BIG LOVE 💗</p>
+        </div>
+
+        <h2 class="pink-text">It started with a little Hii nga...</h2>
+
+        <p class="description">
+            Andha oru chinna message en life-la
+            ivlo azhagana memories kondu varumnu
+            appo enakku theriyala MAMA.
+
+            Un message-ah paatha andha first moment
+            enakku eppovume special dhaan. 🥹❤️
+        </p>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- EYES -->
+<section class="page hidden" id="eyes">
+    <div class="content-card">
+        <div class="decoration">🎀 ✨ 💗</div>
+        <p class="small-heading">MY FAVOURITE VIEW</p>
+        <h1>Those Eyes...</h1>
+
+        <p class="description">
+            If I had to choose my favourite view
+            in this whole world, it would always be YOU.
+        </p>
+
+        <div class="photo-frame">
+            <p>HIS BEAUTIFUL EYES</p>
+            <img src="images/rishi_eye1.jpeg" alt="Rishi's eyes">
+        </div>
+
+        <h2 class="romantic-caption">
+            Un paarvaiyila dhaan<br>
+            mayanguren MAMA... ❤️
+        </h2>
+
+        <p class="description">
+            Enakku un kannula theriyura anbu
+            dhaan romba azhagu.
+        </p>
+
+        <div class="photo-frame">
+            <p>OUR LITTLE WORLD</p>
+            <img src="images/our_eyes.jpeg" alt="Our eyes">
+        </div>
+
+        <h2 class="romantic-caption">
+            Two pairs of eyes,<br>
+            but one beautiful story. 🥹
+        </h2>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- GALLERY (60 PHOTOS ONLY) -->
+<section class="page hidden" id="gallery">
+    <div class="gallery-card">
+        <div class="decoration">🎞️ 💗 🎀</div>
+        <p class="small-heading">A LITTLE UNIVERSE MADE FOR YOU</p>
+        <h1>Our Gallery</h1>
+        <p class="gallery-subtitle">Our Little World ❤️</p>
+
+        <p class="description">
+            Every picture holds a little piece of my heart.
+            Every moment with you is worth keeping forever.
+        </p>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <p class="forever">
+            Every picture is my favourite,<br>
+            because you're in it. 🥹❤️
+        </p>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- OUR LOVABLE MOMENTS (15 VIDEOS ONLY) -->
+<section class="page hidden" id="lovableMoments">
+    <div class="gallery-card">
+        <div class="decoration">🎬 💗 🎞️</div>
+        <p class="small-heading">LITTLE CLIPS OF OUR HAPPINESS</p>
+        <h1>Our Lovable Moments</h1>
+        <p class="gallery-subtitle">Us in Motion ❤️</p>
+
+        <p class="description">
+            Every little video holds our laughter, silly faces,
+            and the sweetest seconds with you, MAMA. 🥹💕
+        </p>
+
+        <div class="gallery-grid" id="videoGrid"></div>
+
+        <p class="forever">
+            Every video is my favourite,<br>
+            because you're in it. 🥹❤️
+        </p>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- PHOTO VIEWER -->
+<div class="lightbox hidden" id="lightbox">
+    <button class="close-btn" onclick="closePhoto()">×</button>
+    <button class="arrow prev" onclick="changePhoto(-1)">❮</button>
+
+    <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="Our photo">
+        <div class="decoration">♡ ✨ ♡</div>
+        <h2 id="lightboxCaption"></h2>
+        <p>FOREVER MY FAVOURITE PERSON ❤️</p>
+    </div>
+
+    <button class="arrow next" onclick="changePhoto(1)">❯</button>
+</div>
+
+<!-- VIDEO VIEWER -->
+<div class="lightbox hidden" id="videoLightbox">
+    <button class="close-btn" onclick="closeVideo()">×</button>
+    <button class="arrow prev" onclick="changeVideo(-1)">❮</button>
+
+    <div class="lightbox-content">
+        <video id="lightboxVideo" controls playsinline></video>
+        <div class="decoration">♡ 🎬 ♡</div>
+        <h2 id="videoLightboxCaption"></h2>
+        <p>OUR LOVABLE MOMENTS · FOREVER US ❤️</p>
+    </div>
+
+    <button class="arrow next" onclick="changeVideo(1)">❯</button>
+</div>
+
+<!-- LOVE CORNER -->
+<section class="page hidden" id="loveCorner">
+    <div class="content-card wide-card">
+        <div class="decoration">🎀 💗 🎮</div>
+        <p class="small-heading">A LITTLE PLACE JUST FOR YOU</p>
+        <h1>Love Corner</h1>
+        <p class="gallery-subtitle">Let's play, MAMAAAA! 🧸</p>
+
+        <div class="game-menu">
+            <button class="game-card" onclick="startQuiz()">
+                <span>💘</span>
+                <h2>How Well Do You Know Us?</h2>
+                <p>15 questions about our love story</p>
+                <b>PLAY QUIZ →</b>
+            </button>
+
+            <button class="game-card" onclick="openCatchGame()">
+                <span>💗</span>
+                <h2>Catch My Love</h2>
+                <p>Catch falling hearts in 20 seconds</p>
+                <b>PLAY GAME →</b>
+            </button>
+
+            <button class="game-card" onclick="startMemoryGame()">
+                <span>🧩</span>
+                <h2>Memory Match</h2>
+                <p>Find all matching cute pairs</p>
+                <b>PLAY GAME →</b>
+            </button>
+
+            <button class="game-card" onclick="startTapGame()">
+                <span>💓</span>
+                <h2>Heart Tap Challenge</h2>
+                <p>Tap the heart 10 times before time runs out</p>
+                <b>PLAY GAME →</b>
+            </button>
+
+            <button class="game-card" onclick="openSurpriseGame()">
+                <span>🎁</span>
+                <h2>Secret Surprise</h2>
+                <p>Unlock little messages from me</p>
+                <b>OPEN SURPRISE →</b>
+            </button>
+
+            <button class="game-card" onclick="showPage('promises')">
+                <span>🤞🏻</span>
+                <h2>Promises From Me</h2>
+                <p>Sweet promises straight from my heart</p>
+                <b>READ PROMISES →</b>
+            </button>
+        </div>
+
+        <button class="primary-btn" onclick="showPage('letter')">
+            READ MY LETTER 💌
+        </button>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page hidden" id="quizPage">
+    <div class="content-card quiz-card">
+        <div class="decoration">💗 💌 💗</div>
+        <p class="small-heading">ONLY MY MAMA CAN ANSWER!</p>
+        <h1>Our Love Quiz</h1>
+
+        <div class="quiz-progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="questionNumber" class="small-heading"></p>
+        <h2 id="questionText"></h2>
+
+        <div id="answers" class="answer-list"></div>
+
+        <p id="quizFeedback"></p>
+
+        <button id="nextQuestion" class="primary-btn hidden"
+                onclick="nextQuestion()">
+            NEXT QUESTION →
+        </button>
+
+        <div id="quizResult" class="hidden">
+            <h1 id="finalScore"></h1>
+            <h2 id="finalMessage"></h2>
+            <p id="finalDescription" class="description"></p>
+            <div class="love-message">I LOVE YOU DA MAMA! ❤️</div>
+            <button class="primary-btn" onclick="startQuiz()">PLAY AGAIN</button>
+            <button class="primary-btn" onclick="showPage('loveCorner')">BACK TO LOVE CORNER</button>
+        </div>
+    </div>
+</section>
+
+<!-- CATCH HEARTS -->
+<section class="page hidden" id="catchGame">
+    <div class="content-card wide-card">
+        <div class="decoration">💗</div>
+        <h1>Catch My Love!</h1>
+        <p class="description">Catch the falling hearts, MAMA!</p>
+
+        <div class="game-stats">
+            <span>Score: <b id="catchScore">0</b></span>
+            <span>Time: <b id="catchTime">20</b>s</span>
+        </div>
+
+        <div id="catchArea">
+            <p id="catchInstructions">Ready to catch my love?</p>
+            <button type="button" class="primary-btn" id="catchStart" onclick="startCatchGame()">START 💗</button>
+        </div>
+
+        <p id="catchResult" class="pink-text"></p>
+        <button class="primary-btn" onclick="showPage('loveCorner')">BACK TO LOVE CORNER</button>
+    </div>
+</section>
+
+<!-- MEMORY GAME -->
+<section class="page hidden" id="memoryGame">
+    <div class="content-card">
+        <div class="decoration">🧩 💕</div>
+        <h1>Memory Match</h1>
+        <p class="description">Match all the lovely pairs!</p>
+
+        <p class="small-heading">MOVES: <b id="moves">0</b></p>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <h2 id="memoryResult"></h2>
+
+        <button class="primary-btn" onclick="startMemoryGame()">RESTART GAME</button>
+        <button class="primary-btn" onclick="showPage('loveCorner')">BACK TO LOVE CORNER</button>
+    </div>
+</section>
+
+<!-- HEART TAP -->
+<section class="page hidden" id="tapGame">
+    <div class="content-card">
+        <div class="decoration">💓</div>
+        <h1>Heart Tap!</h1>
+        <p class="description">Tap the heart 10 times before 5 seconds!</p>
+
+        <h2>Time: <span id="tapTime">5</span>s</h2>
+        <h2>Score: <span id="tapScore">0</span></h2>
+
+        <button type="button" id="tapButton" class="tap-heart" onclick="tapHeart()" disabled>💗</button>
+
+        <p id="tapResult" class="pink-text">Press START to begin!</p>
+        <button type="button" class="primary-btn" onclick="startTapGame()">START AGAIN</button>
+        <button class="primary-btn" onclick="showPage('loveCorner')">BACK TO LOVE CORNER</button>
+    </div>
+</section>
+
+<!-- SECRET SURPRISE -->
+<section class="page hidden" id="surpriseGame">
+    <div class="content-card">
+        <div class="decoration">🎁 💗 🎀</div>
+        <h1>Secret Surprise</h1>
+        <p class="description">
+            Choose a gift box, MAMA. I have hidden a little message for you.
+        </p>
+
+        <div class="gift-grid">
+            <button type="button" onclick="revealGift(0)">🎁</button>
+            <button type="button" onclick="revealGift(1)">🎁</button>
+            <button type="button" onclick="revealGift(2)">🎁</button>
+            <button type="button" onclick="revealGift(3)">🎁</button>
+        </div>
+
+        <div id="giftMessage" class="gift-message">
+            Your surprise is waiting... 💌
+        </div>
+
+        <button class="primary-btn" onclick="showPage('loveCorner')">BACK TO LOVE CORNER</button>
+    </div>
+</section>
+
+<!-- PROMISES FROM ME (SEPARATE PAGE BEFORE LOVE LETTER) -->
+<section class="page hidden" id="promises">
+    <div class="content-card">
+        <div class="decoration">🤞🏻 💗 🎀</div>
+        <p class="small-heading">MY SWEET PROMISES TO MY MAMA</p>
+        <h1>Promises From Me</h1>
+
+        <p class="description">
+            Every single promise comes straight from my heart to yours, MAMA. 🥹💕
+        </p>
+
+        <div class="promise-box">
+            <ol class="promise-lines">
+                <li>Naa unna kitta athigama kovam pata matta da thangoo. 🥰</li>
+                <li>Eppavam un koodave iruppa ethu nadanthalum. 🫶🏻</li>
+                <li>Yaaru enna sonnalum naa unna vita matta da mama. 🫂</li>
+                <li>Enakku eppavume nee mattum. 💗</li>
+                <li>Naa unakku mattum tha da. ❤️</li>
+                <li>Unakku ethu irunthalum en kitta sollu da thangoo naa pannura da mama. 😘</li>
+                <li>Unakkaka ethu naalum pannuva da thongoo promise sa. 🤞🏻</li>
+                <li>Unna kasta patuththama nalla paththukkura da chella kutty. 🌸</li>
+            </ol>
+        </div>
+
+        <button class="primary-btn" onclick="showPage('letter')">
+            READ MY LETTER 💌
+        </button>
+
+        <button class="primary-btn" onclick="showPage('story')">
+            BACK TO OUR STORY
+        </button>
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="page hidden" id="letter">
+    <div class="content-card letter-card">
+        <div class="decoration">💌 🌷 💗</div>
+        <p class="small-heading">A LETTER FROM YOUR KUTTACHI</p>
+        <h1>To My MAMA ❤️</h1>
+
+        <p class="description">
+            I have a little something to tell you...
+            Open this letter with all your heart.
+        </p>
+
+        <div id="envelope" class="envelope" onclick="openLetter()">
+            <div class="envelope-icon">💌</div>
+            <h2>For My Chella Kutty</h2>
+            <p>Tap to open your letter</p>
+            <span>♡ WITH LOVE, KUTTACHI ♡</span>
+        </div>
+
+        <article id="letterContent" class="letter-content hidden">
+            <p>My dearest MAMAAAA, ❤️</p>
+
+            <p>
+                Unakku enna sollanum nu neraya irukku da...
+                Aana enga start panrathunu enakku theriyala.
+                🥹
+            </p>
+
+            <p>
+                Namma story oru chinna canteen glance-la start aachu.
+                Nee enna first time paathathu, en Instagram ID-ah
+                thedi kandupidichathu, andha first "Hii nga" message...
+                Ithu ellame enakku romba special.
+            </p>
+
+            <p>
+                Appo namma friends-ah irundhom.
+                Rendu perukkum feelings irundhum solla
+                bayandhom. Aana namma manasula irundhatha
+                oru naal sollitom.
+            </p>
+
+            <p>
+                To be honest, I never expected to find someone as pure and genuine as you.
+                We started as best friends for a whole year, and 26 August marks the special day
+                we officially started loving each other. ❤️🌙
+            </p>
+
+            <p>
+                26 August...
+                Andha naal en life-la romba special da MAMA.
+                Nee enakku "I love you" sonna andha moment
+                eppovume en heart-la irukkum. ❤️
+            </p>
+
+            <p>
+                You are truly the purest soul this short-tempered girl could have ever asked for.
+                No matter how mad I get or how many tantrums I throw, you are the only one who drops
+                all your ego without a second thought just to stand by my side and love me.
+                No one else could ever give me the kind of selfless care, pure love, and undivided
+                attention that you bless me with every single day. 🩵🥹
+            </p>
+
+            <p>
+                Over these two years I thought I was learning about you, but truth is —
+                you understand me better than I even understand myself. 💌❤️
+            </p>
+
+            <p>
+                Un kooda sirikkira moments,
+                chinna chinna conversations,
+                un nicknames, un care...
+                ellame enakku priceless.
+            </p>
+
+            <p>
+                Nee en MAMA mattum illa da,
+                ennoda thangoo, ennoda chella kutty,
+                ennoda favourite person.
+            </p>
+
+            <p>
+                Namma birthdays 12 and 21.
+                Adhaan namma secret code 12:21.
+                Chinna number dhaan, aana enakku
+                adhu romba periya meaning. 💗
+            </p>
+
+            <p>
+                I am deeply in love with you and I'm ready to do anything and everything
+                just to see you happy. No matter what problems life throws our way, we will
+                face them side-by-side, hand-in-hand. Nothing can break what we have built
+                together. 🥺❤️‍🩹
+            </p>
+
+            <p>
+                Happy 1st Love Anniversary to my absolute everything, my Thangoo! ❤️‍🩹🥹<br>
+                Here's to a lifetime more together. 🩵
+            </p>
+
+            <p>
+                I don't need a perfect love story.
+                I just want OUR story, with you.
+            </p>
+
+            <h2 class="letter-highlight">
+                I LOVE YOU DA MAMAAAA! 😘❤️
+            </h2>
+
+            <p>
+                Forever your KUTTACHI,<br>
+                Kuttachi. 🎀
+            </p>
+
+            <div class="letter-ending">
+                12 : 21<br>
+                TWO HEARTS. ONE LITTLE WORLD. ♡
+            </div>
+        </article>
+
+        <button class="primary-btn" onclick="showPage('loveCorner')">
+            BACK TO LOVE CORNER
+        </button>
+    </div>
+</section>
+
+<footer>
+    <p>Made with endless love by Kuttachi ❤️</p>
+    <p>RISHI × DEVISRI · 12:21</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
